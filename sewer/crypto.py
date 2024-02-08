@@ -10,7 +10,7 @@ from cryptography.hazmat.primitives.serialization import (
     NoEncryption,
     PrivateFormat,
 )
-from cryptography.hazmat.backends import default_backend, openssl
+from cryptography.hazmat.backends import default_backend
 
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
@@ -33,18 +33,7 @@ class AcmeKidError(AcmeKeyError):
 
 
 ### types for things defined here
-
-### FIX ME ### what can we use for XxxKeyType?  [[ not vital, just tightens up typing ]]
-
-# RsaKeyType = openssl.rsa._RSAPrivateKey
-# EcKeyType = openssl.ec._EllipticCurvePrivateKey
-# AcmeKeyType = Union[RsaKeyType, EcKeyType]
-
-# and why does this [seem] to work?
-PrivateKeyType = Union[openssl.rsa._RSAPrivateKey, openssl.ec._EllipticCurvePrivateKey]
-
-
-### low level key type table
+PrivateKeyType = Union[rsa.RSAPrivateKey, ec.EllipticCurvePrivateKey]
 
 
 class KeyDesc:
