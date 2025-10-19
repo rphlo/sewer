@@ -72,7 +72,7 @@ def rsa_gen(key_size: int) -> PrivateKeyType:
 
 
 def ec_gen(curve) -> PrivateKeyType:
-    return ec.generate_private_key(curve, default_backend())
+    return ec.generate_private_key(curve(), default_backend())
 
 
 def rsa_sign(pk, message: bytes) -> bytes:
